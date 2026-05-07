@@ -1,0 +1,90 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RecipeBook.MainPage">
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0" Spacing="20" >
+
+            <Label
+                Text="RecipeBook"
+                FontSize="32"
+                FontAttributes="Bold"
+                HorizontalOptions="Center" />
+
+            <Label
+                Text="Explore Recipes from different countries"
+                FontSize="18"
+                HorizontalOptions="Center" />
+
+            <HorizontalStackLayout Spacing="8">
+
+            <SearchBar x:Name="SearchEntry"
+               Placeholder="Search Recipes..."
+               TextChanged="OnSearchTextChanged"
+               WidthRequest="250" />
+
+            <Button Text="Filter"
+                Clicked="OnFilterClicked" />
+
+            <Button Text="Find Online Recipes"
+                Clicked="OnFindOnlineRecipesClicked" />
+                
+        </HorizontalStackLayout>
+
+            <Picker x:Name="CountryPicker"
+                Title="Filter by country"
+                IsVisible="False"
+                SelectedIndexChanged="OnCountryFilterChanged" />
+
+            <Label x:Name="NoItemsLabel"
+                Text="No items found."
+                FontSize="18"
+                HorizontalOptions="Center"
+                IsVisible="False" />
+
+            <Button Text="View Favorites"
+                Clicked="OnViewFavoritesClicked" />
+
+            <Button Text="Add my Recipe"
+                Clicked="OnAddRecipeClicked" />
+
+            <Button Text="View My Recipes"
+                Clicked="OnViewMyRecipesClicked" />
+
+            <CollectionView x:Name="RecipeList"
+                        SelectionMode="Single"
+                        SelectionChanged="OnRecipeSelected">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Padding="15"
+                           Margin="5"
+                           StrokeThickness="12"
+                           Stroke = "Pink">
+
+                            <VerticalStackLayout>
+
+                                <Image Source="{Binding ImagePath}"
+                                   HeightRequest="140"
+                                   Aspect="AspectFill" />
+
+                                <Label Text= "{Binding Name}"
+                                   FontSize="20"
+                                   FontAttributes="Bold" />
+                                <Label Text="{Binding Country}"
+                                   FontSize="14" 
+                                   FontAttributes="Bold"/>
+
+                                <Label Text="{Binding Description}" 
+                                   FontSize="14"
+                                   FontAttributes="Italic"/>
+
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RecipeBook.OnlineRecipesPage"
+             Title="Online Recipes">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Button Text="← Back"
+                    Clicked="Back_Clicked"
+                    HorizontalOptions="Start" />
+
+            <Label Text="Find Online Recipes"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <SearchBar x:Name="OnlineSearchBar"
+                       Placeholder="Search online recipes..."
+                       SearchButtonPressed="SearchOnline_Clicked" />
+
+            <Button Text="Search Online"
+                    Clicked="SearchOnline_Clicked" />
+
+            <Label x:Name="StatusLabel"
+                   Text=""
+                   FontSize="16"
+                   HorizontalOptions="Center" />
+
+            <CollectionView x:Name="OnlineRecipeList"
+                            SelectionMode="Single"
+                            SelectionChanged="OnOnlineRecipeSelected">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Padding="10"
+                                Margin="5"
+                                StrokeThickness="2"
+                                Stroke="LightGreen">
+
+                            <VerticalStackLayout Spacing="8">
+
+                                <Image Source="{Binding ImagePath}"
+                                       HeightRequest="150"
+                                       Aspect="AspectFill" />
+
+                                <Label Text="{Binding Name}"
+                                       FontSize="18"
+                                       FontAttributes="Bold" />
+
+                                <Label Text="{Binding Country}"
+                                       FontSize="14"
+                                       FontAttributes="Bold" />
+
+                                <Label Text="{Binding Description}"
+                                       FontSize="14"
+                                       FontAttributes="Italic" />
+
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

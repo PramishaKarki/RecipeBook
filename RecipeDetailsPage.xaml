@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RecipeBook.RecipeDetailsPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="20" Spacing="14" >
+
+        <Button Text="← Back"
+        Clicked="Back_Clicked"
+        HorizontalOptions="Start" />
+            <Label
+                Text="{Binding Name}" 
+                FontSize="30"
+                FontAttributes="Bold"
+				HorizontalOptions="Center" />
+
+            <Label
+                Text="{Binding CountryRegionText}"
+                FontSize="18"
+				FontAttributes="Bold"
+				HorizontalOptions="Center" />
+
+            <Label 
+                Text="{Binding Description}"
+                FontSize="22"
+                FontAttributes="Italic" 
+				HorizontalOptions="Center" />
+
+			<Border Stroke="Pink"
+                    StrokeThickness="4"
+                    HeightRequest="260"
+                    WidthRequest="260"
+                    HorizontalOptions="Center">
+				
+			    <Image 
+				    Source="{Binding ImagePath}" 
+				    Aspect="AspectFill"
+				    HeightRequest="250"
+				    WidthRequest="250" />
+				
+			</Border>
+
+			<Button
+					Text ="Add to Favorites"
+					Clicked="OnAddToFavoritesClicked" />
+			
+            <Label 
+                Text="Ingredients" 
+                FontSize="22" 
+                FontAttributes="Bold" />
+
+            <Label 
+                Text="{Binding IngredientsText}" 
+                FontSize="15" />
+
+            <Label 
+                Text="Steps"   
+                FontSize="22" 
+                FontAttributes="Bold" />
+
+            <Label 
+                Text="{Binding StepsText}" 
+                FontSize="15" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
